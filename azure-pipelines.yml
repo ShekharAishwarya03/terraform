@@ -1,0 +1,32 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- task: TerraformInstaller@1
+  displayName: "terraform install"
+  inputs:
+    terraformVersion: 'latest'
+
+
+- task: TerraformTask@5
+  displayName: "terraform init"
+  inputs:
+   provider: 'azurerm'
+   command: 'init'
+   workingDirectory: 'webapp-automation-pipeline/'
+   backendServiceArm: 'devops3'
+   backendAzureRmResourceGroupName: 'dev-rg'
+   backendAzureRmStorageAccountName: 'devopssa003'
+   backendAzureRmContainerName: 'tfstate'
+   backendAzureRmKey: 'prod.terraform.tfstate'
+
+- task: TerraformTask@5
+  displayName: "terraform plan"
+  inputs:
+    provider: 'azurerm'
+    command: 'plan'
+    workingDirectory: 'webapp-automation-pipeline/'
+    environmentServiceNameAzureRM: 'devops3'
