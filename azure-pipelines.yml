@@ -12,6 +12,9 @@ resources:
 trigger:
 - main
 
+variables:
+- group: variable_terraform_project1
+
 pool:
   vmImage: ubuntu-latest
 
