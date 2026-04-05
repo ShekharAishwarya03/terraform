@@ -1,3 +1,14 @@
+resources:
+ repositories:
+   - repository: template-terraform
+     type: git
+     name: Azure_devops_1/template-terraform
+     ref: main
+     clean: true
+
+   - repository: self
+     clean: true 
+
 trigger:
 - main
 
@@ -5,29 +16,4 @@ pool:
   vmImage: ubuntu-latest
 
 steps:
-- task: TerraformInstaller@1
-  displayName: "terraform install"
-  inputs:
-    terraformVersion: 'latest'
-
-
-- task: TerraformTask@5
-  displayName: "terraform init"
-  inputs:
-    provider: 'azurerm'
-    command: 'init'
-    workingDirectory: 'webapp-automation-pipeline/'
-    backendAzureRmUseEntraIdForAuthentication: false
-    backendServiceArm: 'Azure subscription 1 (ea95445d-a8f7-44c0-affc-843050a9e419)'
-    backendAzureRmResourceGroupName: 'dev-rg'
-    backendAzureRmStorageAccountName: 'devopssa003'
-    backendAzureRmContainerName: 'tfstate'
-    backendAzureRmKey: 'prod.terraform.tfstate'
-
-- task: TerraformTask@5
-  displayName: "terraform plan"
-  inputs:
-    provider: 'azurerm'
-    command: 'plan'
-    workingDirectory: 'webapp-automation-pipeline/'
-    environmentServiceNameAzureRM: 'Azure subscription 1 (ea95445d-a8f7-44c0-affc-843050a9e419)'
+  - template: terraform-webapp-template.yaml@template-terraform
