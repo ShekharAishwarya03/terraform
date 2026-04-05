@@ -14,14 +14,15 @@ steps:
 - task: TerraformTask@5
   displayName: "terraform init"
   inputs:
-   provider: 'azurerm'
-   command: 'init'
-   workingDirectory: 'webapp-automation-pipeline/'
-   backendServiceArm: 'devops3'
-   backendAzureRmResourceGroupName: 'dev-rg'
-   backendAzureRmStorageAccountName: 'devopssa003'
-   backendAzureRmContainerName: 'tfstate'
-   backendAzureRmKey: 'prod.terraform.tfstate'
+    provider: 'azurerm'
+    command: 'init'
+    workingDirectory: 'webapp-automation-pipeline/'
+    backendAzureRmUseEntraIdForAuthentication: false
+    backendServiceArm: 'Azure subscription 1 (ea95445d-a8f7-44c0-affc-843050a9e419)'
+    backendAzureRmResourceGroupName: 'dev-rg'
+    backendAzureRmStorageAccountName: 'devopssa003'
+    backendAzureRmContainerName: 'tfstate'
+    backendAzureRmKey: 'prod.terraform.tfstate'
 
 - task: TerraformTask@5
   displayName: "terraform plan"
@@ -29,4 +30,4 @@ steps:
     provider: 'azurerm'
     command: 'plan'
     workingDirectory: 'webapp-automation-pipeline/'
-    environmentServiceNameAzureRM: 'devops3'
+    environmentServiceNameAzureRM: 'Azure subscription 1 (ea95445d-a8f7-44c0-affc-843050a9e419)'
