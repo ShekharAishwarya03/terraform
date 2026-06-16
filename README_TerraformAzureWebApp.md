@@ -66,9 +66,6 @@ Remote state ensures the Terraform state file is stored securely in Azure Blob S
 | `app_name` | `webapp123-sp`                         | App Service Plan base name       |
 | `web_name` | `webapp-123-wa`                        | Web App base name                |
 
-> ⚠️ **Security Note:** The `terraform.tfvars` file contains a real Subscription ID. Do **not** commit this file to public repositories. Add it to `.gitignore` and use environment variables or Azure Key Vault in production.
-
----
 
 ## CI/CD Pipeline (`azure-pipelines.yml`)
 
